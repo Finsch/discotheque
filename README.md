@@ -6,6 +6,7 @@ A public showcase of my personal album collection, sourced from `conductor`.
 
 ### About
 
-discotheque is a public-facing showcase of my music library, featuring albums from my personal collection, published using data from my project [conductor](https://github.com/Finsch/conductor).
+discotheque is a public-facing showcase of my music library, featuring albums from my personal collection, published using data from my project <a href="https://github.com/Finsch/conductor" target="_blank" rel="noopener noreferrer">conductor</a>.
 
 A personal collection of music, shared with everyone.
+
