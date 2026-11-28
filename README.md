@@ -1,6 +1,6 @@
 # discotheque
 
-A public showcase of my personal album collection, sourced from [conductor](https://github.com/Finsch/conductor).
+A public showcase of my personal album collection, sourced from `conductor`.
 
 🎧 Browse the collection online: https://finsch.github.io/discotheque/
 
