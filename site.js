@@ -127,6 +127,7 @@ function profileSiteApp() {
       chip("Tous", !state.fam && !state.fav && !state.tier, () => { state.fam = ""; state.fav = false; state.tier = ""; draw(); });
       if (P.albums.some(a => a.fav)) chip("♥ Favoris", state.fav, () => { state.fav = !state.fav; draw(); });
       if (P.show.tiers) ["S", "A", "B"].forEach(t => { if (P.albums.some(a => a.tier === t)) chip(t + " · " + TIERS[t], state.tier === t, () => { state.tier = state.tier === t ? "" : t; draw(); }); });
+      chips.appendChild(Object.assign(document.createElement("span"), { className: "chips-break" }));   // familles : ligne suivante
       families.forEach(f => chip(f, state.fam === f, () => { state.fam = state.fam === f ? "" : f; draw(); }));
     }
     function draw() {
