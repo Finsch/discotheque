@@ -96,6 +96,8 @@ h3.h { margin: 34px 0 10px; font-size: 12px; font-weight: 600; text-transform: u
 .bac-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; margin-bottom: 22px; flex-wrap: wrap; }
 .bac-head h2 { margin: 0; font-size: 30px; }
 .bac-head p { margin: 4px 0 0; color: var(--text-muted); }
+.bac-head .bac-desc { margin-top: 12px; max-width: 680px; color: var(--text); font-size: 16px; line-height: 1.5; white-space: pre-line; }
+.bdesc { margin: 6px 0 0; color: var(--text-muted); font-size: 13px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 .empty { color: var(--text-muted); padding: 40px 0; }
 .foot { border-top: 1px solid var(--border); color: var(--text-muted); font-size: 12px; }

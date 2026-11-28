@@ -148,8 +148,9 @@ function profileSiteApp() {
     document.title = label(a) + " · " + (P.title || "conductor.");
     const meta = [a.y, a.lb, a.g, a.du ? hm(a.du) : ""].filter(Boolean).join(" · ");
     const links = [];
-    if (a.dz) links.push('<a class="btn" href="https://www.deezer.com/album/' + encodeURIComponent(a.dz) + '" target="_blank" rel="noopener">Deezer ↗</a>');
-    if (a.mb) links.push('<a class="btn" href="https://musicbrainz.org/release-group/' + encodeURIComponent(a.mb) + '" target="_blank" rel="noopener">MusicBrainz ↗</a>');
+    links.push('<a class="btn" href="https://www.google.com/search?q=' + encodeURIComponent(a.ar + " " + a.t + " album") + '" target="_blank" rel="noopener">Google ↗</a>');
+    links.push('<a class="btn" href="' + (a.mb ? "https://musicbrainz.org/release-group/" + encodeURIComponent(a.mb)
+      : "https://musicbrainz.org/search?type=release_group&query=" + encodeURIComponent(a.ar + " " + a.t)) + '" target="_blank" rel="noopener">MusicBrainz ↗</a>');
     const facts = [];
     if (P.show.tiers && a.tier) facts.push([a.tier, TIERS[a.tier]]);
     if (P.show.plays) facts.push([String(a.pl || 0), (a.pl || 0) > 1 ? "écoutes" : "écoute"]);
@@ -164,7 +165,7 @@ function profileSiteApp() {
       '<h2>' + esc(a.t) + (a.fav ? ' <span title="Album favori" style="font-size:22px">♥</span>' : "") + '</h2>' +
       '<p class="by"><a href="#/?q=' + encodeURIComponent(a.ar) + '">' + esc(a.ar) + '</a></p>' +
       (meta ? '<p class="meta">' + esc(meta) + '</p>' : "") +
-      '<div class="row"><button type="button" class="btn btn-main" data-copy="album" data-id="' + esc(a.id) + '">' + COPY_ICON + ' Copier « ' + esc(label(a)) + ' »</button>' + links.join("") + '</div>' +
+      '<div class="row"><button type="button" class="btn btn-main" data-copy="album" data-id="' + esc(a.id) + '" title="Copier « ' + esc(label(a)) + ' »">' + COPY_ICON + ' Copier</button>' + links.join("") + '</div>' +
       (facts.length ? '<div class="facts2">' + facts.map(([v, l]) => '<div><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>').join("") + '</div>' : "") +
       ((a.st || []).length ? '<div class="tags">' + a.st.map(s => '<a href="#/?q=' + encodeURIComponent(s) + '">' + esc(s) + '</a>').join("") + '</div>' : "") +
       (bacs.length ? '<h3 class="h">Dans les bacs</h3><p class="inbacs">' + bacs.map(b => '<a href="#/bac/' + encodeURIComponent(b.id) + '">' + esc(b.name) + '</a>').join(" · ") + '</p>' : "") +
@@ -187,7 +188,8 @@ function profileSiteApp() {
     document.title = "Bacs · " + (P.title || "conductor.");
     root.innerHTML = header("bacs") + '<main><div class="wrap"><div class="bacs">' + P.bacs.map(b =>
       '<div class="card"><a class="cv" href="#/bac/' + encodeURIComponent(b.id) + '">' + mosaic(b) + '</a>' +
-      '<p class="t"><a href="#/bac/' + encodeURIComponent(b.id) + '">' + esc(b.name) + '</a></p><p class="m">' + plural(b.albums.length, "album") + '</p></div>').join("") +
+      '<p class="t"><a href="#/bac/' + encodeURIComponent(b.id) + '">' + esc(b.name) + '</a></p><p class="m">' + plural(b.albums.length, "album") + '</p>' +
+      (b.desc ? '<p class="bdesc">' + esc(b.desc) + '</p>' : "") + '</div>').join("") +
       '</div></div></main>' + footer();
   }
   function bacPage(id) {
@@ -196,7 +198,8 @@ function profileSiteApp() {
     document.title = b.name + " · " + (P.title || "conductor.");
     const list = b.albums.map(x => byId.get(x)).filter(Boolean);
     root.innerHTML = header("bacs") + '<main><div class="wrap"><a class="back" href="#/bacs">← Tous les bacs</a>' +
-      '<div class="bac-head"><div><h2>' + esc(b.name) + '</h2><p>' + plural(list.length, "album") + '</p></div>' +
+      '<div class="bac-head"><div><h2>' + esc(b.name) + '</h2><p>' + plural(list.length, "album") + '</p>' +
+      (b.desc ? '<p class="bac-desc">' + esc(b.desc) + '</p>' : "") + '</div>' +
       '<button type="button" class="btn" data-copy="bac" data-id="' + esc(b.id) + '" title="Une ligne « Artiste - Album (Année) » par album">' + COPY_ICON + ' Copier la liste</button></div>' +
       '<div class="grid">' + list.map(card).join("") + '</div></div></main>' + footer();
   }
